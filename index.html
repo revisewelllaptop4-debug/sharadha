@@ -185,9 +185,12 @@ footer{padding:0;text-align:left;border-top:0;background:#0b1740}
 .fcol{position:relative;display:flex;justify-content:center;align-items:flex-end;height:clamp(250px,29vw,420px);padding:0 2vw;z-index:0;overflow-x:clip;clip-path:inset(-140px 0 0 0);border-top:4px solid var(--gold);background:radial-gradient(rgba(233,205,139,.2) 1.2px,transparent 1.6px) 0 0/26px 26px,linear-gradient(180deg,#1b3282,#0f1f52)}
 .fp{position:relative;flex:none;width:clamp(118px,15vw,236px);height:calc(100% - var(--t));margin:0 -1.1vw -20px;padding:7px 7px 0;background:#fff;overflow:hidden;cursor:pointer;z-index:var(--z);transform:rotate(var(--r));box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .65s cubic-bezier(.2,.9,.25,1.15),filter .45s,box-shadow .45s,opacity .9s calc(var(--i)*.1s),translate .9s calc(var(--i)*.1s) cubic-bezier(.2,.8,.3,1);outline:0 solid var(--gold)}
 .fp img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.3,1)}
-.fp:hover,.fp:focus-visible,.fp.hov{transform:translateY(-30px) rotate(0deg) scale(1.16);z-index:20;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px var(--gold)}
-.fp:hover img,.fp:focus-visible img,.fp.hov img{transform:scale(1.08)}
-.fcol:hover .fp:not(:hover),.fcol:has(.hov) .fp:not(.hov){filter:brightness(.55) saturate(.8)}
+.fp:focus-visible,.fp.hov{transform:translateY(-30px) rotate(0deg) scale(1.16);z-index:20;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px var(--gold)}
+.fp:focus-visible img,.fp.hov img{transform:scale(1.08)}
+@media(hover:hover){.fp:hover{transform:translateY(-30px) rotate(0deg) scale(1.16);z-index:20;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px var(--gold)}.fp:hover img{transform:scale(1.08)}}
+.fcol.sc{pointer-events:none}
+@media(hover:hover){.fcol:hover .fp:not(:hover){filter:brightness(.55) saturate(.8)}}
+.fcol:has(.hov) .fp:not(.hov){filter:brightness(.55) saturate(.8)}
 .anim .fp{opacity:0;translate:0 90px}.anim .fcol.in .fp{opacity:1;translate:none}
 .fbar{position:relative;border-top:3px solid var(--gold);background:#0b1740}
 .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px clamp(28px,5vw,72px);padding:48px 0 36px}
@@ -251,7 +254,9 @@ const go=d=>{if(rm)return;if(d<0&&n==0){n=N;put(false);tr.offsetWidth}n+=d;put(t
 tr.addEventListener('transitionend',e=>{if(e.target==tr&&n>=N){n-=N;put(false)}});
 v.onmouseenter=()=>hold=true;v.onmouseleave=()=>hold=false;v.addEventListener('focusin',()=>hold=true);v.addEventListener('focusout',()=>hold=false);
 v.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;hold=true},{passive:true});v.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-tx;hold=false;if(Math.abs(x)>45)go(x<0?1:-1)});
-setInterval(()=>{if(!hold&&!document.hidden)go(1)},3500);addEventListener('resize',lay);lay()})();
+setInterval(()=>{if(!hold&&!document.hidden)go(1)},3500);let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;lay()}});lay()})();
 (()=>{const c=$('.fcol'),ps=all('.fp');if('IntersectionObserver'in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){c.classList.add('in');o.disconnect()}},{threshold:.2});o.observe(c)}else c.classList.add('in');
 ps.forEach(f=>f.addEventListener('click',e=>{const on=f.classList.contains('hov');ps.forEach(x=>x.classList.remove('hov'));if(!on)f.classList.add('hov');e.stopPropagation()}));document.addEventListener('click',()=>ps.forEach(x=>x.classList.remove('hov')))})();
+let st;addEventListener('scroll',()=>{const c=$('.fcol');c.classList.add('sc');clearTimeout(st);st=setTimeout(()=>c.classList.remove('sc'),150)},{passive:true});
+addEventListener('load',()=>all('img[loading=lazy]').forEach(m=>{m.loading='eager';m.decode().catch(()=>{})}));
 </script></body></html>
