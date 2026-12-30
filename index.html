@@ -126,7 +126,7 @@ dialog{margin:auto;border:0;background:none;max-width:94vw;text-align:center}dia
 #numbers h2 span{display:inline;font-size:1em;margin:0}#numbers h2{font-size:clamp(1.45rem,min(6.2vw,9vh),4rem);white-space:nowrap}
 #gallery{background:#fff}#gallery .lead-h{display:inline-block}#gallery .lead-h span{display:inline;font-size:1em}#gallery .lead-h:after{left:50%;translate:-50% 0}
 .pill{margin:14px 0 24px;padding:11px 26px;border:1px solid var(--red);background:none;color:var(--red);font:700 .95rem Mulish;cursor:pointer}.pill:hover{background:var(--red);color:#fff}
-.mq{display:flex;overflow:hidden;padding:10px 0}.grp{display:flex;flex:none;gap:18px;padding-right:18px;animation:mq 60s linear infinite}.mq:hover .grp,.mq:focus-within .grp{animation-play-state:paused}@keyframes mq{to{transform:translateX(-100%)}}
+.mq{display:flex;overflow:hidden;padding:10px 0}.grp{display:flex;flex:none;gap:18px;padding-right:18px;animation:mq 110s linear infinite}.mq:hover .grp,.mq:focus-within .grp{animation-play-state:paused}@keyframes mq{to{transform:translateX(-100%)}}
 .alb{position:relative;flex:none;width:320px;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--gold);border-top:4px solid var(--gold);background:var(--navy);padding:0;cursor:pointer;color:#fff}
 .alb img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.alb:hover img{transform:scale(1.1)}
 .alb em{position:absolute;top:12px;right:12px;background:var(--red);padding:3px 11px;font:700 .78rem Mulish}
@@ -239,7 +239,7 @@ const show=n=>{i=(n+cur.length)%cur.length;const p=P[cur[i]];big.src=p.s;big.ani
 box.onclick=e=>{const b=e.target.closest('.alb');if(!b)return;cur=A[b.dataset.a].i;th.innerHTML=cur.map(q=>`<button aria-label="${P[q].c}"><img alt="" src="${P[q].s}"></button>`).join('');[...th.children].forEach((t,x)=>t.onclick=()=>show(x));d.showModal();show(0)};
 $('#allb').onclick=e=>{const g=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',g);e.target.textContent=g?'Back':'View all albums';$('#hint').textContent=g?'Choose an album to see its photos.':'Albums scroll slowly. Hover to pause and tap an album to open it.';if(g)box.innerHTML=`<div class="grid">${A.map(card).join('')}</div>`;else row()};
 box.ontouchstart=e=>sx=e.touches[0].clientX;box.ontouchend=e=>{const x=e.changedTouches[0].clientX-sx;if(Math.abs(x)>45)turn(x<0?1:-1)};
-setInterval(()=>{if(!d.open&&!document.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches)turn(1)},2500);
+setInterval(()=>{if(!d.open&&!document.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches)turn(1)},4500);
 $('#pv').onclick=()=>show(i-1);$('#nx').onclick=()=>show(i+1);$('#cl').onclick=()=>d.close();
 d.onkeydown=e=>{if(e.key=='ArrowLeft')show(i-1);if(e.key=='ArrowRight')show(i+1)};row();
 
